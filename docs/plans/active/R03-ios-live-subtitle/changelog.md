@@ -2,6 +2,22 @@
 
 > 只新增，新紀錄放最上方；只記本計畫的事。
 
+## 2026-12-02 — Claude Code (Claude Fable 5.2)：建立 remote 與第一次 CI
+
+### 細項
+- R03.9：建立 GitHub repository chielinHsu/live-subtitle-ios（先私人，使用者要求後改公開，省下私人 repo 的 macOS runner 分鐘數），推送 main 與 feat/ios-live-subtitle，開 PR 1。
+- R03.1、R03.9 改 ✅；R03.2–R03.8 改為「編譯通過、待實機」。
+
+### 修改的檔案
+- 本計畫的 plan.md、status.md、changelog.md；AI_CONTEXT.md 與 .agents/harness/project-rules.md 的 remote 說明；.ai/handoff.md。
+
+### 驗證
+- Build iOS run 46820940542 成功（Xcode 16.4，`** BUILD SUCCEEDED **`），Artifacts 有 LiveSubtitle-unsigned-ipa（約 11MB）與 xcodebuild-log。程式碼沒有為了通過編譯而修改。
+- 未驗證：實機執行（R03.10）。
+
+### Commit
+- 程式碼 3b4b80a；本筆文件更新見 `git log`。
+
 ## 2026-12-02 — Claude Code (Claude Fable 5.2)
 
 ### 細項

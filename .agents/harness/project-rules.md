@@ -51,7 +51,7 @@
 ## Git
 
 - 調查、review、狀態詢問不授權 commit 或 push；要做就先取得使用者同意。本專案明確授權的流程是 Step Protocol 第 5 步：每步完成後在本機 commit、`merge --no-ff`、打 tag；**不包含 push**。
-- 本專案的 remote 與 CI：**目前還沒有 remote**，所以只在本機提交，不 push。建立 remote 且 CI（.github/workflows/build.yml 的 Build iOS）可用之後，使用者授權的流程是：從預設分支開功能分支（`feat/…`、`fix/…` 等）提交 → push 該分支 → `gh pr create`（標題同 commit 標題格式，本文含摘要、測試、未驗證事項）→ `gh pr merge <編號> --auto --rebase`，必要檢查通過後由 GitHub 合併，合併後切回預設分支並 `git pull`。用 rebase 合併，所以 PR 內每一筆 commit 都要符合下方格式。CI 失敗就修正後推回同一分支。不 force push、不直接推預設分支、不修改分支保護、不略過 CI、不發布正式版本。
+- 本專案的 remote 與 CI：remote 是 GitHub 的公開 repository `chielinHsu/live-subtitle-ios`，CI 是 .github/workflows/build.yml 的 Build iOS。使用者授權的流程是：從預設分支開功能分支（`feat/…`、`fix/…` 等）提交 → push 該分支 → `gh pr create`（標題同 commit 標題格式，本文含摘要、測試、未驗證事項）→ `gh pr merge <編號> --auto --rebase`，必要檢查通過後由 GitHub 合併，合併後切回預設分支並 `git pull`。用 rebase 合併，所以 PR 內每一筆 commit 都要符合下方格式。CI 失敗就修正後推回同一分支。不 force push、不直接推預設分支、不修改分支保護、不略過 CI、不發布正式版本。
 - 提交身分固定為 `Caspar Hsu <chielin0025@hotmail.com>`（作者與 committer），指令寫成 `git -c user.name="Caspar Hsu" -c user.email="chielin0025@hotmail.com" commit …`；不修改全域 gitconfig。
 - Stage 時明確列出路徑，禁止 `git add .` 與 `git add -A`（`.claude/settings.json` 也設了 deny）。
 - Commit 前看 `git status` 與 `git diff --staged`；有 submodule 時逐一檢查，因為它們是獨立的 repository。
