@@ -1,0 +1,64 @@
+name: Build iOS
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Xcode 版本
+        run: xcodebuild -version
+
+      - name: 產生 Xcode 專案
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
+      - name: 編譯（不簽章）
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -project LiveSubtitle.xcodeproj \
+            -scheme LiveSubtitle \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build | tee xcodebuild.log | grep -E "error|warning: unre|BUILD|\*\*" || true
+          test -d build/Build/Products/Release-iphoneos/LiveSubtitle.app
+
+      - name: 打包未簽章 IPA
+        run: |
+          mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/LiveSubtitle.app Payload/
+          test -d Payload/LiveSubtitle.app/PlugIns/Broadcast.appex
+          zip -qry LiveSubtitle-unsigned.ipa Payload
+
+      - name: 上傳 IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: LiveSubtitle-unsigned-ipa
+          path: LiveSubtitle-unsigned.ipa
+          if-no-files-found: error
+
+      - name: 上傳編譯紀錄
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xcodebuild-log
+          path: xcodebuild.log
+          if-no-files-found: ignore
