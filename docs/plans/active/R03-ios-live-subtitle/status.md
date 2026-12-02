@@ -8,22 +8,20 @@
 
 ## 目前細項
 
-- R03.9：程式碼已全部寫完並在本機提交，等待建立 GitHub repository 後由 CI 第一次編譯。
+- R03.10：CI 第一次編譯就成功（run 46820940542，Xcode 16.4），未簽章 IPA 已產出；等使用者側載到 iPhone 做實機驗證。
 
 ## 阻礙
 
-- 開發機是 Windows，無法編譯或執行 iOS 程式。所有 Swift 程式碼都還沒被編譯器檢查過，
-  第一次 CI 很可能出現編譯錯誤，需要依紀錄修正。
+- 沒有實機驗證就無法確認執行期行為；開發機是 Windows，無法在本機執行。
 
 ## 待使用者決定
 
-- 是否建立 GitHub repository（私人或公開）並推送，讓 GitHub Actions 編譯。
+- repository 沒有開「Allow auto-merge」，PR 要不要直接合併由使用者決定。
 
 ## 下一步
 
-1. 建立 GitHub repository、推送分支、開 PR，看 CI 的編譯結果並修到通過。
-2. 下載未簽章 IPA，用 Sideloadly／AltStore 側載到 iPhone。
-3. 實機驗證，重點見下方「接續資訊」。
+1. 到 GitHub Actions 該次執行的 Artifacts 下載 LiveSubtitle-unsigned-ipa，用 Sideloadly／AltStore 側載到 iPhone。
+2. 實機驗證，重點見下方「接續資訊」；依結果修正。
 
 ## 接續資訊
 

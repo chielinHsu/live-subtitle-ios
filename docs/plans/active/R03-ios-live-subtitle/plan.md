@@ -37,15 +37,15 @@ branch: feat/ios-live-subtitle
 
 | 編號 | 細項 | 狀態 | 分支／commit | 驗證 |
 |---|---|---|---|---|
-| R03.1 | 專案骨架：`project.yml`（XcodeGen）、兩個 target、sherpa-onnx 套件 | ⚠️ | feat/ios-live-subtitle | 未驗證：Windows 無法編譯，待 CI |
-| R03.2 | 螢幕錄製擴充：取 App 聲音、降成 16 kHz 單聲道、迴路 TCP 傳送 | ⚠️ | feat/ios-live-subtitle | 未驗證：待 CI 與實機 |
-| R03.3 | 主 App 接收、VAD 斷句、SenseVoice 辨識、暫時字幕 | ⚠️ | feat/ios-live-subtitle | 未驗證：待 CI 與實機 |
-| R03.4 | 模型下載與管理（約 240MB，執行時下載） | ⚠️ | feat/ios-live-subtitle | 下載網址以 HEAD 確認 200 與檔案大小；App 內流程待實機 |
-| R03.5 | 簡轉繁與台灣用語 | ⚠️ | feat/ios-live-subtitle | 未驗證：ICU 轉換結果待實機確認 |
-| R03.6 | 子母畫面浮動字幕與背景執行 | ⚠️ | feat/ios-live-subtitle | 未驗證：待實機 |
-| R03.7 | 翻譯（系統翻譯／Gemini）與雙語 | ⚠️ | feat/ios-live-subtitle | 未驗證：待實機 |
-| R03.8 | 字幕紀錄、TXT／SRT 匯出、設定與說明頁 | ⚠️ | feat/ios-live-subtitle | 未驗證：待實機 |
-| R03.9 | GitHub Actions 編譯並產出未簽章 IPA | ⬜ | | 需要先建立 GitHub repository（待使用者同意） |
+| R03.1 | 專案骨架：`project.yml`（XcodeGen）、兩個 target、sherpa-onnx 套件 | ✅ | feat/ios-live-subtitle 3b4b80a | VERIFIED：CI Build iOS 成功（run 46820940542），兩個 target 都編譯並產出 IPA |
+| R03.2 | 螢幕錄製擴充：取 App 聲音、降成 16 kHz 單聲道、迴路 TCP 傳送 | ⚠️ | feat/ios-live-subtitle 3b4b80a | PARTIALLY VERIFIED：CI 編譯通過；待實機 |
+| R03.3 | 主 App 接收、VAD 斷句、SenseVoice 辨識、暫時字幕 | ⚠️ | feat/ios-live-subtitle 3b4b80a | PARTIALLY VERIFIED：CI 編譯通過；待實機 |
+| R03.4 | 模型下載與管理（約 240MB，執行時下載） | ⚠️ | feat/ios-live-subtitle 3b4b80a | PARTIALLY VERIFIED：CI 編譯通過；下載網址以 HEAD 確認 200 與檔案大小；App 內流程待實機 |
+| R03.5 | 簡轉繁與台灣用語 | ⚠️ | feat/ios-live-subtitle 3b4b80a | PARTIALLY VERIFIED：CI 編譯通過；ICU 轉換結果待實機確認 |
+| R03.6 | 子母畫面浮動字幕與背景執行 | ⚠️ | feat/ios-live-subtitle 3b4b80a | PARTIALLY VERIFIED：CI 編譯通過；待實機 |
+| R03.7 | 翻譯（系統翻譯／Gemini）與雙語 | ⚠️ | feat/ios-live-subtitle 3b4b80a | PARTIALLY VERIFIED：CI 編譯通過；待實機 |
+| R03.8 | 字幕紀錄、TXT／SRT 匯出、設定與說明頁 | ⚠️ | feat/ios-live-subtitle 3b4b80a | PARTIALLY VERIFIED：CI 編譯通過；待實機 |
+| R03.9 | GitHub Actions 編譯並產出未簽章 IPA | ✅ | feat/ios-live-subtitle 3b4b80a | VERIFIED：Build iOS 成功（Xcode 16.4，run 46820940542），產物 LiveSubtitle-unsigned-ipa 約 11MB |
 | R03.10 | 實機驗證：開始字幕 → 螢幕錄製 → 子母畫面出字 | ⬜ | | 需要 iPhone 與側載 |
 
 圖例：✅ 完成　⏳ 進行中　⬜ 尚未開始　⚠️ 有未解決問題　⛔ 取消
@@ -64,7 +64,7 @@ branch: feat/ios-live-subtitle
 
 ## 完成定義
 
-- [ ] GitHub Actions「Build iOS」成功並產出 IPA
+- [x] GitHub Actions「Build iOS」成功並產出 IPA
 - [ ] 實機跑過一次「開始字幕 → 螢幕錄製 → 子母畫面出字」
 - [ ] 細項表全部 ✅ 或 ⛔；`status.md`、`changelog.md` 已更新
 - [ ] 完成後資料夾搬到 `docs/plans/completed/`，`INDEX.md` 已更新

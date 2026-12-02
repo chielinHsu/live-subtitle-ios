@@ -38,7 +38,7 @@
 
 | 目的 | 指令 | 備註 |
 |---|---|---|
-| 建置（CI） | 推送分支或開 PR 後，由 .github/workflows/build.yml 的 Build iOS 執行（`xcodegen generate` 後用 `xcodebuild` 不簽章編譯 Release） | macos-15 runner；成功時 Artifacts 有 LiveSubtitle-unsigned-ipa，另有 xcodebuild-log。目前還沒有 remote，尚未跑過 |
+| 建置（CI） | 推送分支或開 PR 後，由 .github/workflows/build.yml 的 Build iOS 執行（`xcodegen generate` 後用 `xcodebuild` 不簽章編譯 Release） | macos-15 runner；成功時 Artifacts 有 LiveSubtitle-unsigned-ipa，另有 xcodebuild-log。remote 是公開的 chielinHsu/live-subtitle-ios；2026-12-02 第一次執行成功 |
 | 建置（Mac） | `brew install xcodegen`、`xcodegen generate`、`open LiveSubtitle.xcodeproj`，在兩個 target 選自己的 Team 後建置 | Windows 開發機做不到 |
 | 單元測試 | 無 | 目前沒有單元測試 target |
 | 執行 | 把 IPA 側載到實機：開始字幕 → 圓鈕開始螢幕錄製 → 開啟子母畫面字幕 | 螢幕錄製擴充與子母畫面需要實機，本機無法執行 |
