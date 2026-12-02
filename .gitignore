@@ -1,0 +1,19 @@
+# AI agent local state
+.claude/settings.local.json
+.claude/worktrees/
+CLAUDE.local.md
+perf/results/
+
+# Xcode / XcodeGen 產物
+*.xcodeproj/
+App/Info.plist
+Broadcast/Info.plist
+build/
+DerivedData/
+Payload/
+*.ipa
+xcodebuild.log
+.DS_Store
+
+# 辨識模型（執行時下載，不進版控）
+*.onnx
